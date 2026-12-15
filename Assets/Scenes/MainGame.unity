@@ -13834,17 +13834,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OrchardCatcher.ItemSpawner
   spawnEntries:
-  - prefab: {fileID: 0}
+  - prefab: {fileID: 368982846693261932, guid: 625ab03be72bc7b49aba04f18ae901cc, type: 3}
     weight: 34
-  - prefab: {fileID: 0}
+  - prefab: {fileID: 5148538933075157976, guid: 8db5bae2bd854744aaf5604f5322d517, type: 3}
     weight: 24
-  - prefab: {fileID: 0}
+  - prefab: {fileID: 3417074236460427890, guid: fe2463a8e9493bf4e872beddf6739b86, type: 3}
     weight: 16
-  - prefab: {fileID: 0}
+  - prefab: {fileID: 8111424187068412388, guid: 5d50b43122880df45a0aad2fbc521733, type: 3}
     weight: 7
-  - prefab: {fileID: 0}
+  - prefab: {fileID: 7228328959686847793, guid: 3e7bb5fc89b7b8d44b027adfbd06355e, type: 3}
     weight: 12
-  - prefab: {fileID: 0}
+  - prefab: {fileID: 5799211296956662790, guid: 5e474af4ce83dda41929592f91b57d14, type: 3}
     weight: 7
   initialSpawnInterval: 0.9
   minSpawnInterval: 0.46
