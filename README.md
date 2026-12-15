@@ -3,7 +3,7 @@
 A simple, clean, self-contained **2D Fruit Catcher** arcade game built with **Unity 6.3 LTS (`6000.3.30f1`, Universal Render Pipeline 2D)**.
 
 ## Gameplay Overview
-- **Goal**: Move your basket across the orchard to catch falling fruits and reach the harvest target (`200` points) — or keep beating your Best Score!
+- **Goal**: Move your basket across the orchard to catch falling fruits and reach the max harvest score (`500` points)!
 - **Controls**:
   - **Keyboard**: `Left Arrow` / `Right Arrow` keys to move the basket horizontally
   - **Pause**: `Esc` or the on-screen **Pause** button

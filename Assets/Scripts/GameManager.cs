@@ -15,7 +15,7 @@ namespace OrchardCatcher
         public static GameManager Instance { get; private set; }
 
         [Header("Rules & Balance")]
-        [SerializeField] private int targetWinScore = 200;
+        [SerializeField] private int targetWinScore = 500;
         [SerializeField] private int startingLives = 3;
 
         public GameState State { get; private set; } = GameState.Title;
@@ -43,7 +43,7 @@ namespace OrchardCatcher
 
             Instance = this;
             Time.timeScale = 1f;
-            BestScore = PlayerPrefs.GetInt(BestScorePrefsKey, 0);
+            BestScore = Mathf.Clamp(PlayerPrefs.GetInt(BestScorePrefsKey, 0), 0, targetWinScore);
             Lives = startingLives;
             Score = 0;
         }
@@ -137,7 +137,7 @@ namespace OrchardCatcher
             if (!item.IsHazard)
             {
                 int points = Mathf.Max(1, item.ScoreDelta);
-                Score += points;
+                Score = Mathf.Min(targetWinScore, Score + points);
 
                 if (Score > BestScore)
                 {
