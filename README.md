@@ -5,8 +5,7 @@ A simple, clean, self-contained **2D Fruit Catcher** arcade game built with **Un
 ## Gameplay Overview
 - **Goal**: Move your basket across the orchard to catch falling fruits and reach the harvest target (`200` points) — or keep beating your Best Score!
 - **Controls**:
-  - **Keyboard**: `A` / `D` or `Left Arrow` / `Right Arrow`
-  - **Mouse / Touch**: Click and drag horizontally anywhere on the playfield
+  - **Keyboard**: `Left Arrow` / `Right Arrow` keys to move the basket horizontally
   - **Pause**: `Esc` or the on-screen **Pause** button
 
 ## Items
@@ -21,16 +20,15 @@ A simple, clean, self-contained **2D Fruit Catcher** arcade game built with **Un
 
 ## Project Structure
 - `Assets/Scenes/MainGame.unity` — Main playable game scene.
-- `Assets/Scripts/` — Modular, easy-to-read C# gameplay, UI, audio, and visual feedback scripts:
+- `Assets/Scripts/` — Modular, easy-to-read C# gameplay, UI, and visual feedback scripts:
   - `Palette.cs` — Single source of truth for all game & UI colors.
   - `Ease.cs` — Lightweight coroutine tween helpers.
   - `GameManager.cs` — Single state machine (`Title`, `Playing`, `Paused`, `Won`, `GameOver`), score, lives, and events.
-  - `BasketController.cs` — Responsive horizontal player controller clamped to camera bounds.
+  - `BasketController.cs` — Horizontal player controller (`Left Arrow` / `Right Arrow`) clamped to camera bounds.
   - `FallingItem.cs` — Fruit & hazard falling motion, gentle spin, and trigger handling.
   - `ItemSpawner.cs` — Timed weighted spawner with gentle speed ramp and active item cleanup.
   - `FeedbackManager.cs` — Pooled particle splashes, catch scale pop, floating score popups, and subtle screen kick.
-  - `AudioManager.cs` — Synthesized procedural sound effects & soft ambient loop (zero external audio dependencies).
-  - `UIManager.cs` — uGUI + TextMeshPro screens (Title, HUD, Pause/Settings, Victory/Game Over).
+  - `UIManager.cs` — uGUI + TextMeshPro screens (Title, HUD, Pause, Victory/Game Over).
 - `Assets/Prefabs/` — Basket, Fruit, Hazard, and Popup prefabs.
 - `Assets/Sprites/` — Crisp procedurally generated 2D sprites.
 - `Assets/Settings/` — URP 2D Renderer and Post-Processing Volume assets.

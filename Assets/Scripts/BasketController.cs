@@ -1,13 +1,12 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 namespace OrchardCatcher
 {
     /// <summary>
     /// Simple horizontal player controller for the orchard basket.
-    /// Supports A/D, Left/Right Arrow keys, and Mouse/Touch horizontal dragging.
+    /// Controlled strictly via Left Arrow and Right Arrow keys.
     /// </summary>
     [RequireComponent(typeof(Rigidbody2D))]
     [RequireComponent(typeof(BoxCollider2D))]
@@ -94,16 +93,11 @@ namespace OrchardCatcher
             float prevX = transform.position.x;
             float nextX = prevX;
 
-            // 1. Keyboard horizontal input (A/D or Left/Right Arrows)
+            // Horizontal movement strictly via Left/Right Arrow keys
             float keyAxis = ReadKeyboardAxis();
             if (Mathf.Abs(keyAxis) > 0.01f)
             {
                 nextX += keyAxis * moveSpeed * Time.deltaTime;
-            }
-            // 2. Pointer / Mouse / Touch drag when pressing on the playfield (not on UI buttons)
-            else if (TryReadPointerWorldX(out float targetWorldX))
-            {
-                nextX = Mathf.MoveTowards(prevX, targetWorldX, moveSpeed * 1.45f * Time.deltaTime);
             }
 
             SetClampedX(nextX);
@@ -166,7 +160,7 @@ namespace OrchardCatcher
                 }, Ease.Linear, unscaled: false);
 
                 if (basketRenderer != null)
-                    basketRenderer.color = Color.white;
+                    basketRenderer.color = Palette.SpriteNeutral;
             }
             else
             {
@@ -226,30 +220,11 @@ namespace OrchardCatcher
                 return 0f;
 
             float axis = 0f;
-            if (kb.aKey.isPressed || kb.leftArrowKey.isPressed)
+            if (kb.leftArrowKey.isPressed)
                 axis -= 1f;
-            if (kb.dKey.isPressed || kb.rightArrowKey.isPressed)
+            if (kb.rightArrowKey.isPressed)
                 axis += 1f;
             return axis;
-        }
-
-        private bool TryReadPointerWorldX(out float worldX)
-        {
-            worldX = 0f;
-            Pointer ptr = Pointer.current;
-            if (ptr == null || !ptr.press.isPressed || _mainCamera == null)
-                return false;
-
-            if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
-                return false;
-
-            Vector2 screenPos = ptr.position.ReadValue();
-            if (screenPos.y > Screen.height * 0.86f)
-                return false; // Ignore top HUD bar region
-
-            Vector3 world = _mainCamera.ScreenToWorldPoint(new Vector3(screenPos.x, screenPos.y, -_mainCamera.transform.position.z));
-            worldX = world.x;
-            return true;
         }
     }
 }

@@ -6,7 +6,7 @@ namespace OrchardCatcher
 {
     /// <summary>
     /// Single owner of run state, score, target harvest goal, lives, and high score.
-    /// Other systems (UI, Spawner, Audio, Feedback, Basket) subscribe to its events.
+    /// Other systems (UI, Spawner, Feedback, Basket) subscribe to its events.
     /// </summary>
     public class GameManager : MonoBehaviour
     {

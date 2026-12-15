@@ -6,7 +6,7 @@ using UnityEngine.UI;
 namespace OrchardCatcher
 {
     /// <summary>
-    /// Controls all uGUI screens (Title, Gameplay HUD, Pause/Settings, and Win/GameOver)
+    /// Controls all uGUI screens (Title, Gameplay HUD, Pause, and Win/GameOver)
     /// driven strictly by GameManager events.
     /// </summary>
     public class UIManager : MonoBehaviour
@@ -22,7 +22,6 @@ namespace OrchardCatcher
         [SerializeField] private TMP_Text titleBestScoreText;
         [SerializeField] private TMP_Text titlePromptText;
         [SerializeField] private Button playButton;
-        [SerializeField] private Button titleSettingsButton;
 
         [Header("Gameplay HUD")]
         [SerializeField] private TMP_Text hudScoreText;
@@ -33,10 +32,8 @@ namespace OrchardCatcher
         [SerializeField] private Sprite heartEmptySprite;
         [SerializeField] private Button hudPauseButton;
 
-        [Header("Pause & Settings Modal")]
+        [Header("Pause Modal")]
         [SerializeField] private TMP_Text pauseHeaderText;
-        [SerializeField] private Slider musicVolumeSlider;
-        [SerializeField] private Slider sfxVolumeSlider;
         [SerializeField] private Button resumeOrCloseButton;
         [SerializeField] private TMP_Text resumeButtonLabel;
         [SerializeField] private Button pauseRestartButton;
@@ -51,7 +48,6 @@ namespace OrchardCatcher
         [SerializeField] private Button playAgainButton;
         [SerializeField] private Button endMainMenuButton;
 
-        private bool _settingsOpenedFromTitle;
         private int _displayedScore;
         private float _displayedFill;
         private Coroutine _scoreAnimRoutine;
@@ -60,13 +56,11 @@ namespace OrchardCatcher
 
         private void Awake()
         {
-            WireButtonsAndSliders();
+            WireButtons();
         }
 
         private void Start()
         {
-            SyncSlidersFromAudio();
-
             if (GameManager.Instance != null)
             {
                 GameManager.Instance.OnStateChanged -= HandleStateChanged;
@@ -104,42 +98,14 @@ namespace OrchardCatcher
             }
         }
 
-        public void OpenSettingsFromTitle()
-        {
-            _settingsOpenedFromTitle = true;
-            SyncSlidersFromAudio();
-
-            if (pauseHeaderText != null)
-                pauseHeaderText.text = "SETTINGS";
-            if (resumeButtonLabel != null)
-                resumeButtonLabel.text = "CLOSE";
-            if (pauseRestartButton != null)
-                pauseRestartButton.gameObject.SetActive(false);
-            if (pauseHomeButton != null)
-                pauseHomeButton.gameObject.SetActive(false);
-
-            if (pausePanel != null)
-                pausePanel.SetActive(true);
-        }
-
-        private void WireButtonsAndSliders()
+        private void WireButtons()
         {
             if (playButton != null)
             {
                 playButton.onClick.AddListener(() =>
                 {
-                    AudioManager.Instance?.PlayUiClick();
                     PlayTransitionFlash();
                     GameManager.Instance?.StartGame();
-                });
-            }
-
-            if (titleSettingsButton != null)
-            {
-                titleSettingsButton.onClick.AddListener(() =>
-                {
-                    AudioManager.Instance?.PlayUiClick();
-                    OpenSettingsFromTitle();
                 });
             }
 
@@ -147,7 +113,6 @@ namespace OrchardCatcher
             {
                 hudPauseButton.onClick.AddListener(() =>
                 {
-                    AudioManager.Instance?.PlayUiClick();
                     GameManager.Instance?.PauseGame();
                 });
             }
@@ -156,17 +121,7 @@ namespace OrchardCatcher
             {
                 resumeOrCloseButton.onClick.AddListener(() =>
                 {
-                    AudioManager.Instance?.PlayUiClick();
-                    if (_settingsOpenedFromTitle)
-                    {
-                        _settingsOpenedFromTitle = false;
-                        if (pausePanel != null)
-                            pausePanel.SetActive(false);
-                    }
-                    else
-                    {
-                        GameManager.Instance?.ResumeGame();
-                    }
+                    GameManager.Instance?.ResumeGame();
                 });
             }
 
@@ -174,7 +129,6 @@ namespace OrchardCatcher
             {
                 pauseRestartButton.onClick.AddListener(() =>
                 {
-                    AudioManager.Instance?.PlayUiClick();
                     PlayTransitionFlash();
                     GameManager.Instance?.RestartGame();
                 });
@@ -184,7 +138,6 @@ namespace OrchardCatcher
             {
                 pauseHomeButton.onClick.AddListener(() =>
                 {
-                    AudioManager.Instance?.PlayUiClick();
                     PlayTransitionFlash();
                     GameManager.Instance?.ReturnToTitle();
                 });
@@ -194,7 +147,6 @@ namespace OrchardCatcher
             {
                 playAgainButton.onClick.AddListener(() =>
                 {
-                    AudioManager.Instance?.PlayUiClick();
                     PlayTransitionFlash();
                     GameManager.Instance?.RestartGame();
                 });
@@ -204,44 +156,14 @@ namespace OrchardCatcher
             {
                 endMainMenuButton.onClick.AddListener(() =>
                 {
-                    AudioManager.Instance?.PlayUiClick();
                     PlayTransitionFlash();
                     GameManager.Instance?.ReturnToTitle();
                 });
             }
-
-            if (musicVolumeSlider != null)
-            {
-                musicVolumeSlider.onValueChanged.AddListener(val =>
-                {
-                    AudioManager.Instance?.SetMusicVolume(val);
-                });
-            }
-
-            if (sfxVolumeSlider != null)
-            {
-                sfxVolumeSlider.onValueChanged.AddListener(val =>
-                {
-                    AudioManager.Instance?.SetSfxVolume(val);
-                });
-            }
-        }
-
-        private void SyncSlidersFromAudio()
-        {
-            if (AudioManager.Instance == null)
-                return;
-
-            if (musicVolumeSlider != null)
-                musicVolumeSlider.SetValueWithoutNotify(AudioManager.Instance.MusicVolume);
-            if (sfxVolumeSlider != null)
-                sfxVolumeSlider.SetValueWithoutNotify(AudioManager.Instance.SfxVolume);
         }
 
         private void HandleStateChanged(GameState state)
         {
-            _settingsOpenedFromTitle = false;
-
             if (titlePanel != null)
                 titlePanel.SetActive(state == GameState.Title);
             if (hudPanel != null)
@@ -258,7 +180,6 @@ namespace OrchardCatcher
             }
             else if (state == GameState.Paused)
             {
-                SyncSlidersFromAudio();
                 if (pauseHeaderText != null)
                     pauseHeaderText.text = "GAME PAUSED";
                 if (resumeButtonLabel != null)
